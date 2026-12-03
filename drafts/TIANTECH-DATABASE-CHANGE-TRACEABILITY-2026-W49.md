@@ -39,6 +39,10 @@ Her kanıtlanmış **Evet = 1**, **Hayır = 0** puandır. Toplam puan 0 ile 7 ar
 
 **3. Aylık izlenebilirlik tatbikatı yapın.** Her ay rastgele bir kritik değişiklik seçin. Ticket, operatör, audit kaydı, önce/sonra farkı ve onay bilgilerini tek zaman çizelgesinde birleştirin. Eksikleri, sahiplerini ve hedef düzeltme tarihlerini kaydedin. Sonraki ay aynı eksiklerin kapanıp kapanmadığını ölçün.
 
+
+
+Uygulama sırasında farklı veritabanı motorlarının audit yeteneklerini aynı kabul etmeyin. Oracle, PostgreSQL ve SQL Server üzerinde olay kapsamı, oturum bağlamı ve performans etkisi farklılaşabilir. Önce pilot ortamda kayıtların gerçekten üretildiğini, merkezi sisteme ulaştığını ve kritik iş yükünü olumsuz etkilemediğini doğrulayın. Saklama süresi, erişim yetkileri ve kişisel veri gerekliliklerini kurum politikasına göre değerlendirin. Böylece görünürlük kazanırken yeni bir operasyonel risk oluşturmazsınız.
+
 ### Uzman değerlendirmesi
 
 İzlenebilirliğin ölçüsü toplanan log sayısı değil, bir değişiklik hakkında güvenilir ve tutarlı açıklama üretebilme kapasitesidir. Veritabanı audit kayıtları, PAM oturumları, CI/CD iş geçmişi ve ITSM talepleri farklı kaynaklarda bulunabilir; bunların ilişkilendirilmesi, tek bir platform kurmaktan daha önemli olabilir. Özellikle servis hesapları ve otomatik dağıtımlar için gerçek sorumluluk zinciri açık tanımlanmalıdır. Kapsamı bir anda bütün sistemlere yaymak yerine, iş açısından kritik veritabanlarından başlayın ve kanıt zincirini test ederek genişletin. Bu değerlendirme bir resmi denetimin yerine geçmez; ekiplerin uygulanabilir iyileştirme önceliklerini belirlemesine yardımcı olur.
