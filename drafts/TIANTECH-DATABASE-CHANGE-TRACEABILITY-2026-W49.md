@@ -1,6 +1,6 @@
 # TIANTECH W49 — Veritabanı Değişiklikleri: 7 Soruda İzlenebilirlik
 
-Durum: REVIEW_REQUIRED — görsel kalite kapısı tamamlanmadı; LinkedIn yayını tetiklenmedi.
+Durum: SUPERSEDED — W43 (DB-SCHEMA-CHANGE-TRACEABILITY-2026-W43) ile mükerrer konu; yayımlanmayacak. W49 yerine NONPROD-DATA-MASKING-2026-W49 yayımlandı.
 Kategori: Veri ve veritabanı güvenliği
 Hedef kitle: DBA, SOC, veri güvenliği, uygulama sahipleri, iç kontrol
 Temel vaat: Kendi durumunu kontrol et, puanla ve şu üç adımı uygula.

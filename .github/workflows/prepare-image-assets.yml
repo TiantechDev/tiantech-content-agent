@@ -39,22 +39,27 @@ jobs:
           found=0
           for p in sorted(src.iterdir()):
               if p.name.endswith(".png.b64"):
-                  data=base64.b64decode(p.read_text().strip(), validate=True)
                   name=p.name[:-4]
               elif p.suffix.lower()==".svg":
-                  data=cairosvg.svg2png(bytestring=p.read_bytes(),output_width=1200,output_height=627)
                   name=p.stem+".png"
               else:
                   continue
               if not name.startswith("TIANTECH-") or "/" in name:
                   raise SystemExit("Invalid filename: "+name)
+              target=out/name
+              if target.exists():
+                  # Already published (e.g. committed directly as binary PNG).
+                  # Never re-render or overwrite: renderer upgrades must not break the pipeline.
+                  found+=1
+                  continue
+              if p.name.endswith(".png.b64"):
+                  data=base64.b64decode(p.read_text().strip(), validate=True)
+              else:
+                  data=cairosvg.svg2png(bytestring=p.read_bytes(),output_width=1200,output_height=627)
               im=Image.open(io.BytesIO(data))
               im.load()
               if im.size!=(1200,627):
                   raise SystemExit("Expected 1200x627: "+name)
-              target=out/name
-              if target.exists() and target.read_bytes()!=data:
-                  raise SystemExit("Existing image differs: "+name)
               target.write_bytes(data)
               found+=1
           if not found:
