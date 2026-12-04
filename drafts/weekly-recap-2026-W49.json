@@ -1,0 +1,53 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "week_id": "2026-W49",
+  "title": "Haftanın 3 Önemli Gelişmesi",
+  "development_1": {
+    "title": "Acronis Backup cPanel/WHM ve Plesk eklentilerinde CVE-2026-87887 CISA KEV kaydı",
+    "published_at": "2026-12-03",
+    "what_happened": "CISA, Acronis Backup cPanel/WHM eklentisi ve Plesk eklentisindeki yanlış yetkilendirme açığını (CVSS 7.5, kimlik doğrulamasız hassas bilgi ifşası) aktif istismar kanıtıyla KEV kataloğuna ekledi; federal kurumlar için son tarih 17 Aralık 2026.",
+    "why_it_matters": "Acronis istismarı cPanel dağıtımlarında sınırlı ve hedefli saldırılar olarak doğruladı; hosting panelindeki yedekleme bileşeni çok sayıda sitenin verisine erişim sağlar.",
+    "business_impact": "Yedek verisinin ve yapılandırma bilgilerinin ifşası, koruma planlarının manipüle edilmesi, paylaşımlı hosting müşterilerine yayılan veri riski.",
+    "recommended_attention": "cPanel için 1.9.3.1031 ve üstü (1.9.4 kullananlar düzeltme gelene kadar 1.9.3'e dönmeli), Plesk için 1.8.12.659; koruma planlarında beklenmeyen değişiklikleri ve tanımsız pre/post komutlarını denetleyin.",
+    "source_name": "CISA (KEV) / The Hacker News",
+    "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+    "source_url_secondary": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+    "importance_score": 94,
+    "selection_reason": "Resmî KEV kaydı, üretici doğrulaması ve doğrudan veri koruma/yedekleme etkisi."
+  },
+  "development_2": {
+    "title": "Veeam Service Provider Console CVE-2026-58072/58073 için istismar bildirimi",
+    "published_at": "2026-12-02",
+    "what_happened": "Kanada Siber Güvenlik Merkezi AV26-777 tavsiyesini 2 Aralık'ta güncelleyerek VSPC'deki iki açığın açık kaynak raporlarına göre istismar edildiğini bildirdi. CVE-2026-58073 sahte ajan sertifikası alınmasına, CVE-2026-58072 yönetim sunucusunda keyfi dosya yazma ile kod çalıştırmaya (CVSS v4 9.0) yol açıyor.",
+    "why_it_matters": "MSP konsolu birden çok müşterinin yedekleme altyapısını yönetir; tek konsolun ele geçirilmesi tüm müşteri yedeklerini riske atar.",
+    "business_impact": "Fidye yazılımı öncesi yedeklerin silinmesi veya şifrelenmesi, müşteri verisi erişimi, hizmet sağlayıcı üzerinden çoklu kurum etkisi.",
+    "recommended_attention": "9.3.0.35057 veya üstüne yükseltin (KB4893); yama öncesi verilmiş ajan sertifikalarını gözden geçirin, konsolun internete açıklığını kısıtlayın.",
+    "source_name": "Canadian Centre for Cyber Security (AV26-777)",
+    "source_url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+    "importance_score": 91,
+    "selection_reason": "Resmî kurum güncellemesi ve MSP katmanında çoklu müşteri etkisi. Not: istismar kanıtı açık kaynak raporlarına dayanıyor, CISA KEV kaydı yok; metinde bu sınır açıkça belirtildi."
+  },
+  "development_3": {
+    "title": "INC fidye yazılımı grubunun Accenture veri hırsızlığı iddiası",
+    "published_at": "2026-12-01",
+    "what_happened": "INC grubu sızıntı sitesine Accenture'ı ekleyerek Accenture ve müşterilerine ait 35 GB'tan fazla veri çaldığını iddia etti. Accenture, olayın tek bir müşteriye ait hizmet teslim ortamıyla sınırlı olduğunu, dış uzmanlarla adli inceleme yürüttüğünü açıkladı.",
+    "why_it_matters": "Dış kaynak hizmet ortamları kurum verisini kurumun kendi kontrol sınırları dışında barındırır.",
+    "business_impact": "Müşteri verisi ifşası, sözleşmesel ve düzenleyici yükümlülükler, tedarikçi güven zincirinde itibar riski.",
+    "recommended_attention": "Tedarikçi ortamlarında tutulan verileri envanterleyin, müşteri bazlı erişim ayrımını doğrulayın, sözleşmelerde olay bildirim sürelerini netleştirin.",
+    "source_name": "SecurityWeek",
+    "source_url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+    "importance_score": 86,
+    "selection_reason": "Üçüncü taraf/dış kaynak veri koruma riski. Not: sızıntı sitesi listeleme tarihi bazı kaynaklarda 2 Aralık; şifreleme ve etkilenen müşteri kimliği doğrulanmadı, metinde iddia olarak sunuldu."
+  },
+  "weekly_signal": "Saldırganlar güveni toplu taşıyan sağlayıcı ve yönetim katmanlarını hedefliyor: yedekleme konsolu, hosting eklentisi ve dış kaynak ortamı.",
+  "human_comment": "Benim için asıl risk, güveni toplu taşıyan katmanlarda. Yedekleme konsolu, hosting eklentisi ya da dış kaynak ortamı ele geçirildiğinde etki tek sistemde kalmıyor. Bu katmanları tedarikçi listesinde değil, kritik varlık envanterinde izlemek gerekiyor.",
+  "company_linkedin_text": "TIANTECH | Haftanın 3 Önemli Gelişmesi (27 Kasım – 4 Aralık 2026)\n\nBu hafta saldırıların ortak adresi, tek noktadan çok sayıda müşteriye erişen sağlayıcı ve yönetim katmanlarıydı.\n\n1. Acronis: yedekleme eklentisi CISA KEV listesinde\n3 Aralık'ta CISA, cPanel/WHM ve Plesk için Acronis Backup eklentilerindeki CVE-2026-87887 yetkilendirme açığını aktif istismar kanıtıyla KEV kataloğuna ekledi. Açık, kimlik doğrulaması olmadan hassas bilgi ifşasına izin veriyor. Hosting panelindeki yedekleme bileşeni, yüzlerce sitenin verisine açılan bir kapı. Öncelik: sabit sürüm, koruma planı değişiklikleri ve tanımsız pre/post komut kontrolü.\n\n2. Veeam: hizmet sağlayıcı konsolunda istismar bildirimi\n2 Aralık'ta Kanada Siber Güvenlik Merkezi, Veeam Service Provider Console'daki CVE-2026-58072 ve CVE-2026-58073 için istismar raporlarını duyurdu. Zincir, sahte ajan sertifikasından yönetim sunucusunda kod çalıştırmaya uzanıyor. Kanıt şimdilik açık kaynak raporlarına dayanıyor; ancak MSP konsolu tüm müşteri yedeklerinin anahtarını tutuyor. Öncelik: 9.3.0.35057 ve üstü sürüm, yama öncesi verilmiş ajan sertifikalarının gözden geçirilmesi.\n\n3. Accenture: tek müşteri ortamında veri hırsızlığı iddiası\n1 Aralık'ta INC fidye yazılımı grubu, Accenture ve müşterilerine ait 35 GB veri çaldığını iddia etti. Accenture, olayın tek müşteriye ait hizmet teslim ortamıyla sınırlı olduğunu ve adli incelemenin sürdüğünü açıkladı. Dış kaynak kullanımında veri, kurum sınırları dışında da korunmalı. Öncelik: tedarikçi ortamı envanteri, erişim ayrımı ve olay bildirim süreleri.\n\nBu haftanın ortak sinyali\nBenim için asıl risk, güveni toplu taşıyan katmanlarda. Yedekleme konsolu, hosting eklentisi ya da dış kaynak ortamı ele geçirildiğinde etki tek sistemde kalmıyor. Bu katmanları tedarikçi listesinde değil, kritik varlık envanterinde izlemek gerekiyor.\n\n#TIANTECH #TIANTECHINOVASYON #DataProtection #ThirdPartyRisk",
+  "image_filename": "2026-W49.png",
+  "image_url": "",
+  "image_alt_text": "Tek bir merkezî anahtar halkasından çok sayıda kapıya uzanan, lacivert zemin üzerinde mavi ve kontrollü turuncu ışıkla aydınlatılmış güven zinciri metaforu.",
+  "image_brief": "1200x627, metinsiz, logo yok. Tek metafor: koyu #0B1220 zeminde, sinematik yan ışıkla aydınlatılmış ağır, fırçalanmış metal bir anahtarlık halkası; halkaya bağlı çok sayıda anahtar sağa doğru dizilmiş kapı/raf yuvalarına uzanıyor (sağlayıcı katmanının çok sayıda müşteriye erişimi). Halkanın kilit noktasında tek, kontrollü #FF8C42 parıltı (zayıf halka). Kapı/yuvalar #0047AB soğuk mavi kenar ışığıyla; sol üçte birde negatif alan. Fotogerçekçi materyal, sığ alan derinliği, editoryal kurumsal estetik. Kapüşonlu hacker, kilit ikonları, düğüm ağı, clipart panel yok.",
+  "publish_company": false,
+  "generated_at": "2026-12-04T09:00:00+03:00",
+  "agent": "TIANTECH Weekly Intelligence Agent",
+  "review_reason": "Premium görsel üretilemedi: bu yürütme ortamında ImageGen veya eşdeğer görsel üretim modeli yok; prompt programatik ikameyi yasaklıyor. Ayrıca GitHub Actions run geçmişi ve Make çalışma geçmişi bu oturumdan erişilemedi. Queue dosyasına dokunulmadı."
+}
