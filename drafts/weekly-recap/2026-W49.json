@@ -1,0 +1,52 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "week_id": "2026-W49",
+  "title": "TIANTECH Weekly Intelligence — 27 Kasım–4 Aralık 2026",
+  "generated_at": "2026-12-04T11:22:01+03:00",
+  "agent": "TIANTECH Weekly Intelligence Agent",
+  "publish_company": false,
+  "development_1": {
+    "title": "NSA, kuantum sonrası kriptografiye geçişin hızlandırılmasını istedi",
+    "published_at": "2026-12-02",
+    "what_happened": "NSA, ulusal güvenlik sistemleri sahipleri, işletmecileri ve tedarikçilerine PQC geçişini hızlandırma çağrısı yaptı; kriptografik bağımlılık envanteri, CNSA 2.0, donanım kökleri ve kriptografik çeviklik için somut adımlar yayımladı.",
+    "why_it_matters": "Bugün toplanan şifreli verinin gelecekte çözülmesi riski ile güncellenmesi zor firmware imzaları ve donanım güven kökleri uzun vadeli veri gizliliğini etkiliyor.",
+    "business_impact": "TLS, PKI, sertifika, kod imzalama, ürün tedariki ve donanım yenileme planlarında çok yıllı dönüşüm ihtiyacı.",
+    "recommended_attention": "TLS/IPsec/SSH, PKI, kod imzalama ve firmware doğrulamasında kullanılan algoritma ve anahtarları envanterleyin; kritik sistemleri ve uzun süre korunacak verileri önceliklendirin; tedarikçilere PQC yol haritası sorun.",
+    "source_name": "National Security Agency (NSA)",
+    "source_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+    "importance_score": 97,
+    "selection_reason": "2 Aralık tarihli birincil resmi rehber; kriptografik bağımlılıkların ve uzun ömürlü verinin kurumsal dönüşümünü doğrudan etkiliyor."
+  },
+  "development_2": {
+    "title": "AWS Language Servers for AWS bileşeninde MCP onayı ve çalışma alanı sınırlarına ilişkin beş sorun açıkladı",
+    "published_at": "2026-12-01",
+    "what_happened": "AWS, Amazon Q Developer IDE eklentilerinin kullandığı Language Servers for AWS runtime'ında MCP consent fingerprint, onay eşleştirme, code review komut enjeksiyonu ve sembolik bağlantı tabanlı dosya erişimi dahil beş CVE yayımladı. Düzeltmeler ilgili bileşen sürümlerinde sunuldu; bazıları 1.81.0, diğerleri 1.78.0, 1.71.0 ve 1.74.0 eşiklerine bağlı.",
+    "why_it_matters": "IDE ve ajan tabanlı geliştirme araçları geliştirici kimlikleri, kaynak kodu ve yerel dosya sistemine erişiyor. Onay ve workspace sınırları güvenlik kontrolünün parçası.",
+    "business_impact": "Geliştirici iş istasyonlarında yetki dışı komut çalıştırma veya hassas dosya okuma riski; yazılım tedarik zinciri ve kaynak kodu gizliliği etkilenebilir.",
+    "recommended_attention": "@aws/lsp-codewhisperer ve Language Servers for AWS runtime sürümlerini kontrol edin; düzeltilmiş sürümlere yükseltin, IDE'leri yeniden başlatın; MCP sunucu kayıtlarını, workspace güven sınırlarını ve onay politikalarını denetleyin.",
+    "source_name": "Amazon Web Services Security Bulletin 2026-206-AWS",
+    "source_url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+    "importance_score": 94,
+    "selection_reason": "1 Aralık tarihli üretici güvenlik bülteni; AI destekli IDE ajanlarının komut ve dosya erişim sınırlarına ilişkin birden fazla doğrulanmış kusur içeriyor."
+  },
+  "development_3": {
+    "title": "AWS PostgreSQL log_fdw uzantısında göreli yol geçişi açığını duyurdu",
+    "published_at": "2026-12-01",
+    "what_happened": "AWS, postgresql-logfdw 1.5 öncesindeki dosya adı doğrulamasında CVE-2026-139820 açığını duyurdu. log_fdw yetkisi verilmiş süper kullanıcı olmayan bir rol, hazırlanmış foreign table dosya adıyla PostgreSQL sunucu sürecinin okuyabildiği log dizini dışındaki dosyalara erişebilir.",
+    "why_it_matters": "Veritabanı uzantısına verilen sınırlı bir yetki, veritabanı işletim sistemi sürecinin dosya erişim kapsamına taşabilir.",
+    "business_impact": "Veritabanı sunucusunda okunabilen hassas yapılandırma veya diğer dosyaların açığa çıkması; erişim kontrolü ve denetim yükümlülüklerinin etkilenmesi.",
+    "recommended_attention": "log_fdw kurulumlarını ve rol grant'lerini tarayın; 1.5 veya üstüne yükseltin. Yükseltme öncesinde gereksiz non-superuser log_fdw yetkilerini kaldırın ve log dizini dışına işaret eden foreign table tanımlarını düzeltin.",
+    "source_name": "Amazon Web Services Security Bulletin 2026-205-AWS",
+    "source_url": "https://aws.amazon.com/security/security-bulletins/2026-205-aws/",
+    "importance_score": 91,
+    "selection_reason": "1 Aralık tarihli resmi üretici bildirimi; PostgreSQL eklentisi üzerinden dosya erişim sınırının aşılabilmesi doğrudan veri gizliliği riski oluşturuyor."
+  },
+  "weekly_signal": "Üç gelişme de güven sınırlarının varsayımla değil, envanter ve doğrulamayla yönetilmesi gerektiğini gösteriyor: kriptografik güven zinciri, AI geliştirme ajanlarının izinleri ve veritabanı eklentilerinin dosya erişimi.",
+  "human_comment": "Ben bu başlıkları üç ayrı yama olarak değil, erişim ve güven sınırlarını yeniden doğrulama ihtiyacı olarak okuyorum. Kriptografik varlıkları, AI araçlarının izinlerini ve veritabanı eklentilerinin dosya erişimini aynı envanter–yetki–izleme döngüsünde ele almayı öneriyorum. Güvenlik, hangi bileşenin hangi veriye erişebildiğini sürekli kanıtlayabilmektir.",
+  "company_linkedin_text": "Bu hafta üç gelişme, güvenliğin kriptografi, AI geliştirme zinciri ve veri erişiminde birlikte düşünülmesi gerektiğini gösteriyor.\n\n1. **NSA, kuantum sonrası kriptografiye geçişi hızlandırma çağrısı yaptı (2 Aralık).** Kurum; kriptografik bağımlılıkların, TLS ve imza altyapısının, donanım köklerinin PQC açısından incelenmesini istedi. Bugün toplanan şifreli verinin ileride çözülmesi riski, uzun ömürlü veriler için bugünden planlama gerektiriyor. Öncelik: algoritma, anahtar, sertifika ve donanım envanterini iş kritikliğine göre çıkarmak. Kaynak: NSA.\n\n2. **AWS, Amazon Q Developer dil sunucularında MCP onayı ve çalışma alanı sınırlarıyla ilgili beş sorun duyurdu (1 Aralık).** Etkilenen sürümlerde onay atlatma, kod inceleme girdisiyle komut çalıştırma ve sembolik bağlantıyla dosya erişimi mümkün olabiliyor. Etki, geliştirici uç noktalarından kaynak koduna ve kimlik bilgilerine uzanabilir. Dil sunucusu sürümlerini envanterleyin; düzeltilmiş sürümlere yükseltin, IDE'leri yeniden başlatın ve MCP izinlerini gözden geçirin. Kaynak: AWS.\n\n3. **AWS, PostgreSQL log_fdw uzantısında göreli yol geçişi açığını açıkladı (1 Aralık).** 1.5 öncesinde, uzantı yetkisi verilmiş bir rol veritabanı sürecinin okuyabildiği günlük dizini dışındaki dosyalara erişebilir. Bu, veritabanı sunucusunun erişim alanındaki hassas dosyaları açığa çıkarabilir. log_fdw kullanımını ve rol yetkilerini denetleyin; 1.5'e yükseltin veya gereksiz yetkileri kaldırın. Kaynak: AWS.\n\n**Bu haftanın ortak sinyali**\n\nBen bu başlıkları üç ayrı yama değil, güven sınırlarının yeniden doğrulanması olarak okuyorum. Kriptografik varlıkları, AI araçlarının izinlerini ve veritabanı eklentilerinin dosya erişimini aynı envanter–yetki–izleme döngüsünde ele almayı öneriyorum. Güvenlik, hangi bileşenin hangi veriye erişebildiğini sürekli kanıtlayabilmektir.\n\n#SiberGüvenlik #VeriGüvenliği #TIANTECH #TIANTECHINOVASYON",
+  "image_filename": "2026-W49.png",
+  "image_alt_text": "Kuantum dirençli kriptografik anahtar, kontrollü AI geliştirme çalışma alanı ve PostgreSQL veri dosyası erişim sınırlarını tek bir mavi-cam kubbe altında birleştiren, turuncu ışık izleriyle birbirine bağlanmış kurumsal güvenlik kompozisyonu.",
+  "image_local_path": "/mnt/data/2026-W49.png",
+  "visual_review": "AI-generated custom concept created; resized to exactly 1200x627 PNG. Not uploaded to GitHub because this GitHub connector session exposes text/base64 blob input but no practical binary file transfer from the generated runtime artifact. Publication blocked.",
+  "review_reason": "PNG binary transfer to GitHub and immutable raw URL verification remain incomplete. Keep publication queue untouched."
+}
