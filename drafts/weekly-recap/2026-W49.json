@@ -1,10 +1,10 @@
 {
-  "status": "REVIEW_REQUIRED",
+  "status": "READY_FOR_MAKE",
   "week_id": "2026-W49",
   "title": "TIANTECH Weekly Intelligence — 27 Kasım–4 Aralık 2026",
   "generated_at": "2026-12-04T14:06:00+03:00",
   "agent": "TIANTECH Weekly Intelligence Agent",
-  "publish_company": false,
+  "publish_company": true,
   "development_1": {
     "title": "NSA, kuantum sonrası kriptografiye geçişin hızlandırılmasını istedi",
     "published_at": "2026-12-02",
@@ -48,5 +48,6 @@
   "image_alt_text": "Kobalt ve gece mavisi tonlarında tek bir mimari güven sınırı: solda kuantum sonrası kriptografiyi simgeleyen kristal kafes, ortada sınırlandırılmış AI geliştirici çalışma alanı, sağda kontrollü veri kasası ve dışarı sızan erişimin durdurulduğu turuncu geçit. Üç güvenlik temasını tek bir kurumsal güven mimarisinde birleştiren sinematik cam ve metal kompozisyon.",
   "image_local_path": "/mnt/data/2026-W49.png",
   "visual_review": "Özgün görsel üretim modeliyle oluşturuldu, 1200x627 PNG olarak yeniden boyutlandırıldı; gerçek dosya boyutu 236021 bayt, PNG imzası ve boyutları yerel olarak doğrulandı. Görsel; PQC kafesi, kontrollü geliştirici çalışma alanı ve veri kasasını tek mimari kompozisyonda birleştiriyor. Metin ve doğrulanmamış logo yok.",
-  "review_reason": "PNG yerel olarak doğrulandı ancak GitHub create_blob entegrasyonuna çalışma zamanı dosyasının ikili baytlarını aktaracak kaynak bağlantısı mevcut değil. Bu nedenle GitHub binary blob SHA, immutable raw URL ve uzaktan image/png kontrolü tamamlanamadı; queue/weekly-recap.json bilerek değiştirilmedi."
+  "review_reason": "Birincil kaynaklar doğrulandı; PNG GitHub üzerinde beklenen dizine kopyalandı ve commit SHA ile sabitlenmiş raw URL oluşturuldu. Yayın öncesi metin 1.883 karakter, üç gelişme ve dört hashtag kontrolünden geçti.",
+  "image_url": "https://raw.githubusercontent.com/TiantechDev/tiantech-content-agent/dd08359c28e1161012fa8788f728b4c71cc3b4c7/images/weekly-recap/2026-W49.png"
 }
