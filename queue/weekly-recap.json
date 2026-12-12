@@ -49,5 +49,6 @@
   "image_local_path": "/mnt/data/2026-W49.png",
   "visual_review": "Özgün görsel üretim modeliyle oluşturuldu, 1200x627 PNG olarak yeniden boyutlandırıldı; gerçek dosya boyutu 236021 bayt, PNG imzası ve boyutları yerel olarak doğrulandı. Görsel; PQC kafesi, kontrollü geliştirici çalışma alanı ve veri kasasını tek mimari kompozisyonda birleştiriyor. Metin ve doğrulanmamış logo yok.",
   "review_reason": "Birincil kaynaklar doğrulandı; PNG GitHub üzerinde beklenen dizine kopyalandı ve commit SHA ile sabitlenmiş raw URL oluşturuldu. Yayın öncesi metin 1.883 karakter, üç gelişme ve dört hashtag kontrolünden geçti.",
-  "image_url": "https://raw.githubusercontent.com/TiantechDev/tiantech-content-agent/dd08359c28e1161012fa8788f728b4c71cc3b4c7/images/weekly-recap/2026-W49.png"
+  "image_url": "https://raw.githubusercontent.com/TiantechDev/tiantech-content-agent/dd08359c28e1161012fa8788f728b4c71cc3b4c7/images/weekly-recap/2026-W49.png",
+  "triggered_at": "2026-12-12T10:02:00+03:00"
 }
