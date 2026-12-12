@@ -1,10 +1,10 @@
 {
-  "status": "REVIEW_REQUIRED",
+  "status": "READY_FOR_MAKE",
   "week_id": "2026-W50",
   "title": "TIANTECH Weekly Intelligence — 5–12 Aralık 2026",
   "generated_at": "2026-12-12T10:00:00+03:00",
   "agent": "TIANTECH Weekly Intelligence Agent",
-  "publish_company": false,
+  "publish_company": true,
   "development_1": {
     "title": "NIST Privacy Framework 1.1 yayımlandı",
     "published_at": "2026-12-08",
@@ -23,9 +23,9 @@
     "what_happened": "Cisco, AsyncOS Anti-Spam motorundaki CVE-2026-131530 açığını duyurdu. Kimlik doğrulaması gerektirmeyen uzaktan saldırgan etkilenen cihazda root yetkisiyle komut çalıştırabilir; Cisco aktif istismardan haberdar olduğunu belirtiyor.",
     "why_it_matters": "E-posta güvenlik geçidi, dışarıdan erişilebilen ve yüksek ayrıcalıklı komut yürütme riski taşıyan bir altyapı bileşenine dönüşüyor.",
     "business_impact": "E-posta altyapısı, bağlı sistemler ve kurumsal iletişim güvenliği etkilenebilir; olay müdahalesi ve adli inceleme ihtiyacı doğabilir.",
-    "recommended_attention": "Etkilenen cihazları belirleyin; Cisco'nun düzeltme talimatını uygulayın; logları koruyun, ihlal göstergelerini inceleyin ve olay şüphesinde kimlik bilgilerini değerlendirin.",
+    "recommended_attention": "Etkilenen cihazları belirleyin; Cisco'nun düzeltilmiş yazılım sürümüne yükseltin; logları koruyun, ihlal göstergelerini inceleyin ve olay şüphesinde kimlik bilgilerini değerlendirin.",
     "source_name": "Cisco Product Security Incident Response Team (PSIRT)",
-    "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+    "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html",
     "importance_score": 98,
     "selection_reason": "9 Aralık tarihli birincil Cisco güvenlik duyurusu; aktif istismar ve uzaktan root komut yürütme olasılığı nedeniyle acil kurumsal etkisi var."
   },
@@ -43,12 +43,12 @@
   },
   "weekly_signal": "Üç gelişme, güven sınırlarının veri yaşam döngüsünde, e-posta altyapısında ve uzaktan erişim katmanında birlikte doğrulanması gerektiğini gösteriyor.",
   "human_comment": "Ben bu gelişmeleri, güven sınırlarının tasarımda tanımlanıp işletimde sürekli doğrulanması gerektiğinin işareti olarak görüyorum. Veri süreçlerini, e-posta geçitlerini ve uzaktan erişim altyapısını aynı risk envanterinde ele almayı öneriyorum. Kontrolün varlığı kadar çalıştığının kanıtı da önemli.",
-  "company_linkedin_text": "Bu hafta üç gelişme, kurumsal güvenliğin veriyi, erişimi ve dijital güveni birlikte yönetmeyi gerektirdiğini gösteriyor.\n\n1. **NIST, Privacy Framework 1.1 sürümünü yayımladı (8 Aralık).** Güncelleme, gizlilik risk yönetimini NIST Cybersecurity Framework ile uyumlu hâle getiriyor ve yenilik süreçlerinde gizlilik risklerine odaklanıyor. Kurumlar için etkisi, kişisel veri süreçlerinin teknoloji ve iş hedefleriyle birlikte yönetilmesi. Önerim: veri envanteri, erişim, saklama ve üçüncü taraf akışlarını ortak risk değerlendirmesine bağlayın. Kaynak: NIST.\n\n2. **Cisco Secure Email Gateway için aktif istismar edilen açık duyuruldu (9 Aralık).** CVE-2026-131530, kimlik doğrulaması gerektirmeyen uzaktan saldırganın etkilenen cihazda root yetkisiyle komut çalıştırmasına imkân verebilir. Cisco aktif istismardan haberdar olduğunu bildirdi; geçici çözüm bulunmuyor. Önerim: cihazları envanterleyin, üreticinin düzeltme talimatını uygulayın, logları koruyup ihlal göstergelerini inceleyin. Kaynak: Cisco PSIRT.\n\n3. **Citrix, NetScaler ürün ailesinde 12 güvenlik açığı açıkladı (10 Aralık).** ADC, Gateway ve SVM bileşenlerini etkileyen açıkların dördü kritik. Kimlik doğrulama atlatma, ayrıcalık yükseltme, bilgi ifşası ve hizmet kesintisi riski bulunuyor. Önerim: etkilenen sürümleri belirleyin, düzeltilmiş sürümlere geçin ve yönetim arayüzlerini ağ düzeyinde sınırlandırın. Kaynak: CERT-EU / Citrix.\n\n**Bu haftanın ortak sinyali**\n\nBen bu gelişmeleri, güven sınırlarının tasarımda tanımlanıp işletimde sürekli doğrulanması gerektiğinin işareti olarak görüyorum. Veri süreçlerini, e-posta geçitlerini ve uzaktan erişim altyapısını aynı risk envanterinde ele almayı öneriyorum. Kontrolün varlığı kadar çalıştığının kanıtı da önemli.\n\n#SiberGüvenlik #VeriGüvenliği #TIANTECH #TIANTECHINOVASYON",
+  "company_linkedin_text": "Bu hafta üç gelişme, kurumsal güvenliğin veriyi, erişimi ve dijital güveni birlikte yönetmeyi gerektirdiğini gösteriyor.\n\n1. **NIST, Privacy Framework 1.1 sürümünü yayımladı (8 Aralık).** Güncelleme, gizlilik risk yönetimini NIST Cybersecurity Framework ile uyumlu hâle getiriyor ve yenilik süreçlerinde gizlilik risklerine odaklanıyor. Kurumlar için etkisi, kişisel veri süreçlerinin teknoloji ve iş hedefleriyle birlikte yönetilmesi. Önerim: veri envanteri, erişim, saklama ve üçüncü taraf akışlarını ortak risk değerlendirmesine bağlayın. Kaynak: NIST.\n\n2. **Cisco Secure Email Gateway için aktif istismar edilen açık duyuruldu (9 Aralık).** CVE-2026-131530, kimlik doğrulaması gerektirmeyen uzaktan saldırganın etkilenen cihazda root yetkisiyle komut çalıştırmasına imkân verebilir. Cisco aktif istismardan haberdar olduğunu bildirdi; üreticinin yayımladığı düzeltilmiş sürüme geçiş önceliklendirilmeli. Önerim: cihazları envanterleyin, üreticinin düzeltme talimatını uygulayın, logları koruyup ihlal göstergelerini inceleyin. Kaynak: Cisco PSIRT.\n\n3. **Citrix, NetScaler ürün ailesinde 12 güvenlik açığı açıkladı (10 Aralık).** ADC, Gateway ve SVM bileşenlerini etkileyen açıkların dördü kritik. Kimlik doğrulama atlatma, ayrıcalık yükseltme, bilgi ifşası ve hizmet kesintisi riski bulunuyor. Önerim: etkilenen sürümleri belirleyin, düzeltilmiş sürümlere geçin ve yönetim arayüzlerini ağ düzeyinde sınırlandırın. Kaynak: CERT-EU / Citrix.\n\n**Bu haftanın ortak sinyali**\n\nBen bu gelişmeleri, güven sınırlarının tasarımda tanımlanıp işletimde sürekli doğrulanması gerektiğinin işareti olarak görüyorum. Veri süreçlerini, e-posta geçitlerini ve uzaktan erişim altyapısını aynı risk envanterinde ele almayı öneriyorum. Kontrolün varlığı kadar çalıştığının kanıtı da önemli.\n\n#SiberGüvenlik #VeriGüvenliği #TIANTECH #TIANTECHINOVASYON",
   "image_filename": "2026-W50.png",
-  "image_url": null,
-  "image_alt_text": "İkinci üretilen görselin sağ bölümündeki küresel güvenlik kalkanı ve stratejik satranç taşı kompozisyonu; sol tarafta NIST gizlilik çerçevesi, Cisco e-posta geçidi açığı ve Citrix NetScaler güvenlik uyarıları için doğru Türkçe başlıklar. Kobalt mavi, gece laciverti ve ölçülü turuncu vurgular.",
+  "image_url": "https://raw.githubusercontent.com/TiantechDev/tiantech-content-agent/a104143efbf22dc335886468cc36abd317fd12a4/images/weekly-recap/2026-W50.png",
+  "image_alt_text": "Gece laciverti ve kobalt mavi zemin üzerinde turuncu vurgulu merkezi siber güvenlik kalkanı, kilit ve bağlantılı ağ düğümlerinden oluşan kurumsal güvenlik illüstrasyonu.",
   "image_local_path": "/mnt/data/2026-W50.png",
-  "visual_review": "İkinci üretilen görselin yanlış haber metinleri ve doğrulanmamış logosu çıkarılarak görsel alanı yeniden düzenlendi. Yerel dosya PNG olarak doğrulandı; boyut 1200x627, MIME image/png. GitHub'a ikili aktarım ve raw URL doğrulaması henüz tamamlanmadı.",
-  "review_reason": "Üç gelişme birincil veya yetkili kaynaklarla doğrulandı. LinkedIn metni 1.790 karakter, üç numaralı gelişme, dört hashtag ve 3 cümlelik ilk şahıs ortak sinyali kontrollerinden geçti. Görsel GitHub'a yüklenemediği için image_url üretilemedi; yayın güvenliği gereği READY_FOR_MAKE yapılmadı.",
+  "visual_review": "1200x627 PNG; GitHub deposuna yüklendi ve commit'e sabitlendi. Görselde yanlış haber metni veya doğrulanmamış logo bulunmuyor; kurumsal siber güvenlik temalı özgün illüstrasyon.",
+  "review_reason": "Üç gelişme yetkili kaynaklarla doğrulandı. Cisco kaynağı resmi cisco.com duyurusuna güncellendi; aktif istismar bilgisi korundu ve düzeltilmiş sürüme yükseltme önerisi netleştirildi. Görsel GitHub Raw üzerinde commit SHA ile sabitlendi. Yayın kuyruğu otomatik doğrulama için hazır.",
   "source_window": "2026-12-05/2026-12-12"
 }
