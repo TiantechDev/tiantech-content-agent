@@ -1,0 +1,52 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "week_id": "2026-W50",
+  "title": "TIANTECH Weekly Intelligence — 5–12 Aralık 2026",
+  "generated_at": "2026-12-12T10:30:00+03:00",
+  "agent": "TIANTECH Weekly Intelligence Agent",
+  "publish_company": false,
+  "development_1": {
+    "title": "Cisco Secure Email Gateway’de aktif istismar edilen kod enjeksiyonu açığı",
+    "published_at": "2026-12-09",
+    "what_happened": "CVE-2026-131530, etkilenen Cisco AsyncOS Anti-Spam motorunda kimlik doğrulamasız uzaktan kod enjeksiyonu ve root yetkisiyle komut çalıştırma riski oluşturuyor. Cisco aktif istismardan haberdar olduğunu bildirdi.",
+    "why_it_matters": "E-posta güvenlik geçidi, kurumun dış iletişim sınırında kritik bir kontrol noktası. Bu katmanın ele geçirilmesi güvenlik denetimini ve iç ağ güvenini etkileyebilir.",
+    "business_impact": "E-posta akışının güvenliği, cihaz bütünlüğü, yönetim kimlik bilgileri ve bağlı sistemler etkilenebilir.",
+    "recommended_attention": "Anti-Spam motorunu 3.13.3-118 veya üstüne güncelleyin; system_logs ve ağ/firewall kayıtlarını inceleyin; şüpheli cihazlarda adli kayıtları koruyun.",
+    "source_name": "Cisco Security Advisory",
+    "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html",
+    "importance_score": 99,
+    "selection_reason": "Üreticinin 9 Aralık tarihli resmi bildirimi aktif istismarı doğruluyor."
+  },
+  "development_2": {
+    "title": "Citrix NetScaler ADC, Gateway ve SVM ürünlerinde 12 güvenlik açığı açıklandı",
+    "published_at": "2026-12-10",
+    "what_happened": "CERT-EU, Citrix'in NetScaler ADC, NetScaler Gateway ve NetScaler SVM ürünlerini etkileyen 12 güvenlik açığını duyurduğunu; bunların dördünün kritik olduğunu bildirdi. Etkiler arasında kimlik doğrulama atlatma, ayrıcalık yükseltme, bilgi ifşası, hizmet engelleme ve olası uzaktan kod çalıştırma bulunuyor.",
+    "why_it_matters": "NetScaler kurumsal uygulamalara ve uzaktan erişime açılan kritik bir ağ katmanı. Bu cihazlardaki zafiyetler birden fazla uygulama ve kullanıcı grubunu etkileyebilir.",
+    "business_impact": "İnternete açık ADC ve Gateway altyapılarında erişilebilirlik, gizlilik ve sistem bütünlüğü riski.",
+    "recommended_attention": "Etkilenen NetScaler sürümlerini envanterleyin, üreticinin düzeltilmiş sürümlerine yükseltin ve internetten erişilebilen örnekleri önceliklendirin. CERT-EU bildiriminde o tarihte kamuya açık aktif istismar raporu bulunmadığı belirtiliyor.",
+    "source_name": "CERT-EU Security Advisory 2026-027",
+    "source_url": "https://www.cert.europa.eu/publications/security-advisories/2026",
+    "importance_score": 96,
+    "selection_reason": "CERT-EU'nun 10 Aralık tarihli uyarısı birden fazla NetScaler ürün ailesini ve dört kritik açığı kapsıyor."
+  },
+  "development_3": {
+    "title": "F5 BIG-IP Access Policy Manager için aktif istismar edilen kritik açık",
+    "published_at": "2026-12-09",
+    "what_happened": "CVE-2026-145717, VDI profili yapılandırılmış BIG-IP APM kurulumlarında kimlik doğrulaması olmadan uzaktan kod çalıştırmaya imkân verebiliyor. F5 sahada aktif istismarı doğruladı.",
+    "why_it_matters": "APM, uzaktan erişim ve uygulama oturumlarının güven sınırında yer alıyor. Bu katmanın ele geçirilmesi yetkili erişim yollarını riske atabilir.",
+    "business_impact": "Uzaktan erişim servisleri, oturum güvenliği ve bu servislerin arkasındaki kurumsal uygulamalar etkilenebilir.",
+    "recommended_attention": "VDI profili etkin APM varlıklarını belirleyin, üreticinin ilgili mühendislik düzeltmesini uygulayın, cihaz günlüklerini ve olası ihlal göstergelerini inceleyin.",
+    "source_name": "CERT-EU Security Advisory 2026-025",
+    "source_url": "https://www.cert.europa.eu/publications/security-advisories/2026",
+    "importance_score": 98,
+    "selection_reason": "CERT-EU, F5'in aktif istismarı doğruladığını ve kritik uzaktan kod çalıştırma etkisini belirtiyor."
+  },
+  "weekly_signal": "Üç gelişme de dışa açık güven sınırlarının birlikte yönetilmesi gerektiğini gösteriyor: e-posta güvenliği, uygulama teslim altyapısı ve uzaktan erişim.",
+  "human_comment": "Ben bu üç bildirimi birbirinden bağımsız yamalar olarak değil, kurumun dış dünyaya açılan güven sınırlarının birlikte gözden geçirilmesi gerektiğinin işareti olarak değerlendiriyorum. E-posta geçidi, uygulama teslim altyapısı ve uzaktan erişim katmanı; varlık envanteri, sürüm doğrulama, günlük inceleme ve düzeltme kanıtıyla aynı operasyonel döngüde yönetilmeli. Bir güvenlik kontrolünün varlığı kadar, gerçekten etkin ve güncel olduğunun kanıtı da önemlidir.",
+  "company_linkedin_text": "Bu hafta üç gelişme, kurumsal güvenliğin yalnızca uç noktalarda değil; e-posta, ağ geçidi ve uzaktan erişim katmanlarında birlikte ele alınması gerektiğini gösteriyor.\n\n1. **Cisco Secure Email Gateway’de aktif istismar edilen kod enjeksiyonu açığı duyuruldu (9 Aralık).** CVE-2026-131530, etkilenen Anti-Spam motorlarında kimlik doğrulaması gerektirmeyen uzaktan saldırganın işletim sisteminde root yetkisiyle komut çalıştırmasına yol açabiliyor. Cisco, aktif istismardan haberdar olduğunu belirtiyor. Etkilenen motor sürümlerini kontrol edin, 3.13.3-118 veya üstüne güncelleyin ve sistem günlükleriyle ağ kayıtlarını inceleyin. Kaynak: Cisco.\n\n2. **Citrix NetScaler ürünlerinde 12 güvenlik açığı için kritik uyarı yayımlandı (10 Aralık).** NetScaler ADC, Gateway ve SVM ürünlerini etkileyen açıkların dördü kritik seviyede. Kimlik doğrulama atlatma, ayrıcalık yükseltme, bilgi ifşası, hizmet engelleme ve uzaktan kod çalıştırma etkileri bulunuyor. Şu an kamuya açık aktif istismar raporu yok; internete açık cihazları önceliklendirerek üreticinin düzeltilmiş sürümlerine geçin. Kaynak: CERT-EU.\n\n3. **F5 BIG-IP Access Policy Manager için aktif istismar edilen kritik açık bildirildi (9 Aralık).** CVE-2026-145717, VDI profili yapılandırılmış APM kurulumlarında kimlik doğrulaması olmadan uzaktan kod çalıştırmaya imkân verebiliyor. F5 sahada istismarı doğruladı. İlgili VDI yapılandırmalarını envanterleyin, üreticinin uygun mühendislik düzeltmesini uygulayın ve cihazlarda ihlal belirtisi arayın. Kaynak: CERT-EU.\n\n**Bu haftanın ortak sinyali**\n\nBen bu üç bildirimi birbirinden bağımsız yamalar olarak değil, kurumun dış dünyaya açılan güven sınırlarının birlikte gözden geçirilmesi gerektiğinin işareti olarak değerlendiriyorum. E-posta geçidi, uygulama teslim altyapısı ve uzaktan erişim katmanı; varlık envanteri, sürüm doğrulama, günlük inceleme ve düzeltme kanıtıyla aynı operasyonel döngüde yönetilmeli. Bir güvenlik kontrolünün varlığı kadar, gerçekten etkin ve güncel olduğunun kanıtı da önemlidir.\n\n#SiberGüvenlik #VeriGüvenliği #TIANTECH #TIANTECHINOVASYON",
+  "image_filename": "2026-W50.png",
+  "image_alt_text": "Kobalt ve gece mavisi kurumsal siber güvenlik mimarisi; solda e-posta güvenlik geçidi, merkezde korumalı ağ yönlendirme ve denetim katmanı, sağda güvenli sunucu ve uzaktan erişim altyapısı; modülleri birleştiren kontrollü turuncu veri akışları.",
+  "image_local_path": "/mnt/data/2026-W50.png",
+  "visual_review": "Özgün görsel üretildi ve 1200x627 PNG olarak hazırlandı. Dosya boyutu 1,023,472 bayt. Üç ayrı güvenlik kontrol alanını tek kurumsal mimari kompozisyonda gösteriyor.",
+  "review_reason": "Üç gelişme birincil veya kurumsal CERT kaynaklarıyla doğrulandı. Metin uzunluğu ve görselin GitHub'a yüklenmesi/immutable URL doğrulaması tamamlanmadan yayın kuyruğuna alınmayacak."
+}
