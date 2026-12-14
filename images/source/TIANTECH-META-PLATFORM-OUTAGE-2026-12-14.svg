@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".55" stop-color="#102b50"/><stop offset="1" stop-color="#06101f"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#1d426b"/><stop offset="1" stop-color="#0b1c32"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#48a5ff"/><stop offset="1" stop-color="#0047ab"/></linearGradient>
+ <linearGradient id="orange" x2="1"><stop stop-color="#ffbd75"/><stop offset="1" stop-color="#ff8c42"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#7da5d2" stroke-opacity=".10" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="627" fill="url(#bg)"/><rect width="1200" height="627" fill="url(#grid)"/>
+<circle cx="590" cy="300" r="260" fill="#0047ab" opacity=".12"/><circle cx="590" cy="300" r="190" fill="none" stroke="#6eb7ff" stroke-opacity=".16" stroke-width="2"/>
+<!-- platform nodes -->
+<g stroke="#5e9bd4" stroke-width="3" fill="none" opacity=".85">
+ <path d="M600 295 L330 160 M600 295 L875 145 M600 295 L890 455 M600 295 L330 465"/>
+ <path d="M330 160 L205 160 M875 145 L1015 145 M890 455 L1030 455 M330 465 L190 465" stroke-dasharray="7 9"/>
+</g>
+<g filter="url(#glow)">
+ <rect x="500" y="208" width="200" height="174" rx="28" fill="url(#panel)" stroke="#6bb7ff" stroke-width="2"/>
+ <circle cx="600" cy="252" r="29" fill="url(#blue)"/>
+ <path d="M582 252h36M600 234v36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <rect x="535" y="301" width="130" height="12" rx="6" fill="#8fcaff" opacity=".75"/>
+ <rect x="552" y="326" width="96" height="8" rx="4" fill="#8fcaff" opacity=".35"/>
+</g>
+<!-- outage break in central connection -->
+<path d="M600 382v54l-18 16 36 16-18 17v48" fill="none" stroke="url(#orange)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<circle cx="600" cy="466" r="22" fill="#ff8c42" opacity=".17"/><circle cx="600" cy="466" r="7" fill="#ffb36d"/>
+<!-- endpoints -->
+<g>
+ <rect x="218" y="104" width="190" height="112" rx="18" fill="url(#panel)" stroke="#5597d1" stroke-width="2"/>
+ <rect x="248" y="128" width="48" height="48" rx="13" fill="#0047ab"/><path d="M260 141h24M260 151h24M260 161h17" stroke="#d9edff" stroke-width="3" stroke-linecap="round"/>
+ <rect x="311" y="134" width="70" height="8" rx="4" fill="#d5eaff" opacity=".7"/><rect x="311" y="152" width="54" height="7" rx="3" fill="#d5eaff" opacity=".35"/>
+ <rect x="792" y="88" width="190" height="112" rx="18" fill="url(#panel)" stroke="#5597d1" stroke-width="2"/>
+ <circle cx="833" cy="144" r="23" fill="#0047ab"/><path d="M822 144h22M833 133v22" stroke="#d9edff" stroke-width="3" stroke-linecap="round"/>
+ <rect x="870" y="128" width="82" height="8" rx="4" fill="#d5eaff" opacity=".7"/><rect x="870" y="146" width="62" height="7" rx="3" fill="#d5eaff" opacity=".35"/>
+ <rect x="800" y="402" width="200" height="112" rx="18" fill="url(#panel)" stroke="#5597d1" stroke-width="2"/>
+ <rect x="830" y="426" width="43" height="56" rx="8" fill="#0047ab"/><path d="M838 438h27M838 449h27M838 460h27" stroke="#d9edff" stroke-width="3" stroke-linecap="round"/>
+ <rect x="890" y="434" width="80" height="8" rx="4" fill="#d5eaff" opacity=".7"/><rect x="890" y="452" width="58" height="7" rx="3" fill="#d5eaff" opacity=".35"/>
+ <rect x="205" y="408" width="200" height="112" rx="18" fill="url(#panel)" stroke="#5597d1" stroke-width="2"/>
+ <circle cx="249" cy="464" r="23" fill="#0047ab"/><path d="M238 465q11-18 22 0M249 451v27" stroke="#d9edff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="286" y="446" width="87" height="8" rx="4" fill="#d5eaff" opacity=".7"/><rect x="286" y="464" width="63" height="7" rx="3" fill="#d5eaff" opacity=".35"/>
+</g>
+<!-- alternate independent channels -->
+<path d="M408 160 C465 110 510 105 550 155" fill="none" stroke="#ff9b55" stroke-width="4" stroke-dasharray="8 8"/>
+<path d="M700 330 C750 365 760 395 800 425" fill="none" stroke="#ff9b55" stroke-width="4" stroke-dasharray="8 8"/>
+<g fill="#ff8c42"><circle cx="477" cy="125" r="6"/><circle cx="754" cy="375" r="6"/></g>
+<!-- status signal -->
+<g transform="translate(980 245)">
+ <rect width="150" height="94" rx="16" fill="#111f32" stroke="#ff8c42" stroke-width="2"/>
+ <path d="M25 54h18l12-24 17 42 14-30 10 12h27" fill="none" stroke="#ff9b55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="125" cy="18" r="5" fill="#ff8c42"/>
+</g>
+<g transform="translate(72 250)" opacity=".75"><path d="M0 0h85M0 18h54M0 36h70" stroke="#6ca8e2" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(103 550)" opacity=".55"><path d="M0 0h120M0 14h78" stroke="#6ca8e2" stroke-width="2" stroke-linecap="round"/></g>
+<text x="600" y="590" text-anchor="middle" fill="#b8d3ed" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">TIANTECH  /  DIGITAL RESILIENCE</text>
+</svg>
