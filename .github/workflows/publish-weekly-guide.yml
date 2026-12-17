@@ -7,6 +7,12 @@ on:
     paths:
       - "queue/current.json"
   workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: "Confirm that this exact queue item is approved for publication"
+        required: true
+        type: boolean
+        default: false
 
 concurrency:
   group: tiantech-weekly-guide
@@ -14,7 +20,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'Initialize weekly content queue' }}
+    if: ${{ github.event_name == 'push' || github.event.inputs.confirm_publish == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,34 +30,46 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate payload
+        id: payload
         shell: bash
         run: |
           set -euo pipefail
           jq -e '
             .status == "READY_FOR_MAKE" and
-            (.topic_id | type == "string" and length > 0) and
+            (.topic_id | type == "string" and test("^[A-Z0-9-]+$")) and
             (.topic | type == "string" and length > 0) and
             (.personal_linkedin_text | type == "string" and length > 0) and
             (.company_linkedin_text | type == "string" and length > 0) and
             (.image_github_path | type == "string" and test("^images/TIANTECH-[A-Za-z0-9_-]+[.]png$")) and
-            (.image_filename | type == "string" and length > 0) and
+            (.image_filename == (.image_github_path | split("/") | last)) and
             (.image_alt_text | type == "string" and length > 0) and
             (.publish_personal == true or .publish_company == true)
           ' queue/current.json >/dev/null
+          TOPIC_ID="$(jq -r .topic_id queue/current.json)"
+          echo "topic_id=$TOPIC_ID" >> "$GITHUB_OUTPUT"
 
-      - name: Verify image exists in GitHub checkout
+      - name: Verify local PNG and exact public asset
+        env:
+          IMAGE_PATH: ${{ fromJSON('{"path":""}').path }}
         shell: bash
         run: |
           set -euo pipefail
           IMAGE_PATH="$(jq -r .image_github_path queue/current.json)"
-          test -f "$IMAGE_PATH"
-          file "$IMAGE_PATH" | grep -q "PNG image data"
+          test -s "$IMAGE_PATH"
+          file "$IMAGE_PATH" | grep -q 'PNG image data, 1200 x 627'
+          RAW_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/${IMAGE_PATH}"
+          curl --fail --location --silent --show-error --connect-timeout 15 --max-time 45 "$RAW_URL" --output /tmp/tiantech-public-image.png
+          cmp "$IMAGE_PATH" /tmp/tiantech-public-image.png
+          echo "Local and public PNG bytes match."
 
-      - name: Send payload to Make
+      - name: Send payload to Make once
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          TOPIC_ID: ${{ steps.payload.outputs.topic_id }}
         shell: bash
         run: |
           set -euo pipefail
           test -n "$MAKE_WEBHOOK_URL"
-          curl --fail-with-body --silent --show-error             --retry 3             --retry-all-errors             --connect-timeout 15             --max-time 90             -X POST             -H "Content-Type: application/json"             -H "User-Agent: tiantech-content-agent/1.0"             --data-binary @queue/current.json             "$MAKE_WEBHOOK_URL"
+          echo "Sending publication key: $TOPIC_ID"
+          # Deliberately no automatic retries: a timeout can occur after Make accepted the request.
+          curl --fail-with-body --silent --show-error             --connect-timeout 15             --max-time 90             -X POST             -H "Content-Type: application/json"             -H "User-Agent: tiantech-content-agent/1.1"             -H "Idempotency-Key: $TOPIC_ID"             --data-binary @queue/current.json             "$MAKE_WEBHOOK_URL"
