@@ -49,8 +49,6 @@ jobs:
           echo "topic_id=$TOPIC_ID" >> "$GITHUB_OUTPUT"
 
       - name: Verify local PNG and exact public asset
-        env:
-          IMAGE_PATH: ${{ fromJSON('{"path":""}').path }}
         shell: bash
         run: |
           set -euo pipefail
