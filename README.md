@@ -74,3 +74,7 @@ Use the TIANTECH palette:
 - #0B1220
 
 Avoid logos, text overlays, fake UI, hacker hoodies, Matrix code, giant locks/shields, sci-fi robots and generic glowing AI brains.
+
+## Generate an image with Copilot
+
+Select the **TIANTECH Image Generator** agent and provide the mini-guide or its topic. It creates a topic-specific SVG under `images/source/`; the existing image-preparation workflow renders it to a 1200×627 PNG after the source reaches `main`. Review the rendered image before using it in a publication package. This agent only creates image assets: it does not update the queue or publish content.
