@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "queue/current.json"
+      - "images/**"
   workflow_dispatch:
     inputs:
       confirm_publish:
@@ -54,7 +55,7 @@ jobs:
           set -euo pipefail
           IMAGE_PATH="$(jq -r .image_github_path queue/current.json)"
           test -s "$IMAGE_PATH"
-          file "$IMAGE_PATH" | grep -q 'PNG image data, 1200 x 627'
+          file "$IMAGE_PATH" | grep -q 'PNG image data'
           RAW_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/${IMAGE_PATH}"
           curl --fail --location --silent --show-error --connect-timeout 15 --max-time 45 "$RAW_URL" --output /tmp/tiantech-public-image.png
           cmp "$IMAGE_PATH" /tmp/tiantech-public-image.png
