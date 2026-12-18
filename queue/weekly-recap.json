@@ -2,7 +2,7 @@
   "status": "READY_FOR_MAKE",
   "week_id": "2026-W51",
   "title": "TIANTECH Weekly Intelligence — 11–18 Aralık 2026",
-  "generated_at": "2026-12-18T15:00:00+03:00",
+  "generated_at": "2026-12-18T15:04:00+03:00",
   "agent": "TIANTECH Weekly Intelligence Agent",
   "publish_company": true,
   "development_1": {
@@ -49,5 +49,6 @@
   "image_alt_text": "Kurumsal güvenlik mimarisini tek kompozisyonda anlatan, koyu mavi ve turuncu vurgulu sinematik görsel.",
   "visual_review": "Kullanıcının GitHub deposuna yüklediği gerçek JPEG dosyası; MIME image/jpeg, 1536×1024, 180611 bayt. Kaynak dosya commit SHA ile sabitlenmiş raw GitHub URL üzerinden kullanılacak.",
   "review_reason": "Üç gelişme birincil üretici ve CERT-EU kaynaklarıyla doğrulandı. Oracle için aktif istismar iddiası eklenmedi. Görsel, kullanıcının yüklediği JPG olarak seçildi.",
-  "source_window": "2026-12-11/2026-12-18"
+  "source_window": "2026-12-11/2026-12-18",
+  "workflow_revision": "jpeg-validation-no-pillow-v2"
 }
