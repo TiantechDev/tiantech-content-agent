@@ -40,7 +40,7 @@ jobs:
             (.topic | type == "string" and length > 0) and
             (.personal_linkedin_text | type == "string" and length > 0) and
             (.company_linkedin_text | type == "string" and length > 0) and
-            (.image_github_path | type == "string" and test("^images/TIANTECH-[A-Za-z0-9_-]+[.]png$")) and
+            (.image_github_path | type == "string" and test("^images/[A-Za-z0-9_-]+[.]png$")) and
             (.image_filename == (.image_github_path | split("/") | last)) and
             (.image_alt_text | type == "string" and length > 0) and
             (.publish_personal == true or .publish_company == true)
