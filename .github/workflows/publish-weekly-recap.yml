@@ -17,12 +17,32 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Render and commit W52 JPEG
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow cairosvg
+          python3 - <<'PY'
+          import cairosvg
+          from PIL import Image
+          cairosvg.svg2png(url="images/2026-W52-threat-intelligence.svg", write_to="/tmp/w52.png", output_width=1536, output_height=1024)
+          Image.open("/tmp/w52.png").convert("RGB").save("images/2026-W52-threat-intelligence.jpg", "JPEG", quality=92, optimize=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/2026-W52-threat-intelligence.jpg
+          git commit -m "Add final W52 threat intelligence visual"
+          git push origin HEAD:main
+          image_commit="$(git rev-parse HEAD)"
+          image_url="https://raw.githubusercontent.com/tiantechorg/tiantech-content-agent/${image_commit}/images/2026-W52-threat-intelligence.jpg"
+          jq --arg image_url "$image_url" '.image_url = $image_url' queue/weekly-recap.json > /tmp/weekly-recap.json
+          mv /tmp/weekly-recap.json queue/weekly-recap.json
       - name: Validate payload
         shell: bash
         run: |
