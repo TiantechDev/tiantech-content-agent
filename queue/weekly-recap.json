@@ -1,5 +1,5 @@
 {
-  "status": "READY_FOR_MAKE",
+  "status": "SENT_TO_MAKE",
   "week_id": "2026-W52",
   "title": "TIANTECH Weekly Intelligence — 16–18 Aralık 2026",
   "generated_at": "2026-12-18T20:05:00+03:00",
@@ -45,11 +45,13 @@
   "human_comment": "Bu üç bildirimi yalnızca sürüm güncellemesi olarak görmüyorum. Yönetim yüzeylerinin erişim sınırları, platform izolasyonu, merkezi logların korunması ve yama sonrası ihlal doğrulaması birlikte ele alınmalı.",
   "company_linkedin_text": "Bu hafta üç kritik güvenlik bildirimi, kurumların e-posta güvenliği, uzaktan erişim ve yapay zekâ platformlarında saldırı yüzeyini yeniden gündeme taşıdı.\n\n1. **Barracuda Email Security Gateway — CVE-2026-151754 (CVSS 9.2).** Kimlik doğrulaması gerektirmeyen komut enjeksiyonu, web arayüzüne erişebilen saldırganın cihazda komut çalıştırmasına imkân veriyor. Barracuda sınırlı sayıda cihazda başarılı istismarı doğruladı; saldırganların kalıcılık sağladığı ve izleri silmeye çalıştığı bildirildi. BNSF-40690 yamasını uygulayın; eski 9.1 ve öncesi sürümleri 9.4.0.033'e yükseltin. Yama sonrası olası ihlali ayrıca araştırın. Kaynak: Barracuda.\n\n2. **SonicWall SMA 1000 — CVE-2026-152654 (CVSS 9.8).** Yönetim API'sindeki kimlik doğrulama atlatma açığı, erişebilen saldırganın cihaz yapılandırmasını okumasına ve güvenlik ayarlarını değiştirmesine yol açabilir. SonicWall şüpheli istismar girişimlerinden haberdar; müşteri sistemlerinde başarılı istismar henüz doğrulanmış değil. 12.4.3-04052 sürümüne geçin; yönetim arayüzü ve SSH erişimini güvenilir yönetim ağlarıyla sınırlandırın. Kaynak: SonicWall.\n\n3. **ServiceNow AI Platform — CVE-2026-138442.** Kimlik doğrulaması gerektirmeyen bir kullanıcı, script sandbox kısıtlarını aşarak etkilenen örnekte kod çalıştırabilir. ServiceNow açığı giderdiğini ve kötü amaçlı istismar kanıtı tespit etmediğini belirtiyor. Self-hosted kurulumlarda düzeltilmiş sürümleri doğrulayın; bulut ve yerel sürüm durumunu ayrı takip edin. Kaynak: ServiceNow.\n\n**Bu haftanın ortak sinyali**\n\nGüvenlik açığı yönetimi yalnızca yamayı kurmak değildir. İnternete açık yönetim yüzeylerini daraltmak, sürüm ve yapılandırmayı doğrulamak, merkezi logları korumak ve yama sonrasında ihlal göstergelerini incelemek aynı kontrol döngüsünün parçalarıdır.\n\n#SiberGüvenlik #VeriGüvenliği #TIANTECH #TIANTECHINOVASYON",
   "image_filename": "2026-W52-threat-intelligence.jpg",
-  "image_url": "https://raw.githubusercontent.com/tiantechorg/tiantech-content-agent/bd787a89d9cef9fea2e784ddb560cd19dcc93a1e/images/2026-W52-threat-intelligence.jpg",
+  "image_url": "https://raw.githubusercontent.com/tiantechorg/tiantech-content-agent/ab4e03ff41c307ca6c0cd3526d0579428f3ef1d5/images/2026-W52-threat-intelligence.jpg",
   "image_alt_text": "Koyu mavi veri merkezi sahnesinde merkezde parlayan güvenlik kalkanı; e-posta, ağ geçidi ve yapay zekâ platformunu simgeleyen üç uyarı panelinden gelen turuncu saldırı akışları.",
   "visual_review": "W52 için özel hazırlanmış özgün SVG tasarımından 1536x1024 JPEG oluşturulacak; Actions aynı JPEG dosyasını depoya kaydedip Make payload'ında o commit'e sabitlenmiş raw URL kullanacak.",
   "review_reason": "Barracuda ve SonicWall üretici duyuruları ile ServiceNow Aralık 2026 güvenlik bildirimi doğrulandı. Barracuda için başarılı istismar, SonicWall için şüpheli girişimler ancak müşteri sistemlerinde teyitsiz durum, ServiceNow için üreticinin kötü amaçlı istismar kanıtı bulmadığı ayrımı korundu.",
   "source_window": "2026-12-16/2026-12-18",
   "workflow_revision": "jpeg-validation-no-pillow-v3",
-  "retrigger_requested_at": "2026-12-18T20:12:00+03:00"
+  "retrigger_requested_at": "2026-12-18T20:12:00+03:00",
+  "make_webhook_accepted_at": "2026-12-18T20:13:00+03:00",
+  "publication_status": "Make webhook accepted; LinkedIn post confirmation not returned by the workflow."
 }
