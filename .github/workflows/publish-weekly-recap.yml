@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "queue/weekly-recap.json"
+      - ".github/workflows/publish-weekly-recap.yml"
   workflow_dispatch:
 
 concurrency:
@@ -38,8 +39,8 @@ jobs:
             (.development_3.source_url | type == "string" and test("^https://")) and
             (.weekly_signal | type == "string" and length > 0) and
             (.company_linkedin_text | type == "string" and length >= 1400 and length <= 1900) and
-            (.image_url | type == "string" and test("^https://raw[.]githubusercontent[.]com/TiantechDev/tiantech-content-agent/[0-9a-f]{40}/images/weekly-recap/[A-Za-z0-9._-]+[.]png$")) and
-            (.image_filename | type == "string" and length > 0) and
+            (.image_url | type == "string" and test("^https://raw[.]githubusercontent[.]com/tiantechorg/tiantech-content-agent/[0-9a-f]{40}/images/[A-Za-z0-9._-]+[.]jpg$")) and
+            (.image_filename | type == "string" and test("^[A-Za-z0-9._-]+[.]jpg$")) and
             (.image_alt_text | type == "string" and length > 0) and
             (.publish_company == true) and
             (.agent == "TIANTECH Weekly Intelligence Agent")
@@ -52,13 +53,22 @@ jobs:
           url="$(jq -r '.image_url' queue/weekly-recap.json)"
           expected="$(jq -r '.image_filename' queue/weekly-recap.json)"
           test "${url##*/}" = "$expected"
-          curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 60 "$url" -o /tmp/weekly-recap.png
-          file --mime-type /tmp/weekly-recap.png | grep -q 'image/png'
-          test "$(wc -c </tmp/weekly-recap.png)" -gt 10000
-          python3 -c 'import struct; f=open("/tmp/weekly-recap.png","rb"); h=f.read(24); assert h[:8] == bytes([137,80,78,71,13,10,26,10]); assert struct.unpack(">II",h[16:24]) == (1200,627)'
+          curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 60 "$url" -o /tmp/weekly-recap.jpg
+          file --mime-type /tmp/weekly-recap.jpg | grep -q 'image/jpeg'
+          test "$(wc -c </tmp/weekly-recap.jpg)" -gt 10000
+          python3 -c 'from PIL import Image; im=Image.open("/tmp/weekly-recap.jpg"); im.verify(); im=Image.open("/tmp/weekly-recap.jpg"); assert im.size == (1536,1024)'
 
       - name: Send payload to Make
         shell: bash
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error             --retry 3             --retry-all-errors             --connect-timeout 15             --max-time 90             -X POST             -H "Content-Type: application/json"             -H "User-Agent: tiantech-weekly-intelligence-agent/1.0"             --data-binary @queue/weekly-recap.json             "https://hook.eu2.make.com/qe6ooprclp4qyei6kvt3ztrk3d532p5h"
+          test -n "$MAKE_WEBHOOK_URL"
+          curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: tiantech-weekly-intelligence-agent/1.0" \
+            --data-binary @queue/weekly-recap.json \
+            "$MAKE_WEBHOOK_URL"
